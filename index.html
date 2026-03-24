@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APAC Data Purchase Guidance</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --allowed-bg: #D6EDDA; --allowed-border: #5A9E6A; --allowed-text: #1A5C2A;
+    --consent-bg: #FDE8C8; --consent-border: #C8862A; --consent-text: #7A4800;
+    --not-bg: #F5C6C6; --not-border: #C0392B; --not-text: #7A0000;
+    --cond-bg: #D6E8F5; --cond-border: #2980B9; --cond-text: #0D3F6B;
+    --na-bg: #F2F2F2; --na-border: #CCCCCC; --na-text: #888888;
+    --border: #D8DBE2; --text: #1A1A2E; --muted: #6B6B85;
+    --surface: #FFFFFF; --bg: #EEF0F5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-size: 13px;
+    padding: 16px;
+  }
+
+  /* ── Header ── */
+  .page-header {
+    background: #0B3D6B;
+    color: white;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .sap-pill {
+    display: inline-block;
+    background: #0070F2;
+    color: white;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 9px;
+    border-radius: 3px;
+    margin-bottom: 8px;
+  }
+  .page-title { font-size: 17px; font-weight: 600; line-height: 1.3; margin-bottom: 3px; }
+  .page-sub { font-size: 11px; opacity: 0.75; line-height: 1.5; }
+  .updated { font-size: 10px; opacity: 0.6; white-space: nowrap; padding-top: 2px; }
+
+  /* ── Legend ── */
+  .legend {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .leg-lbl { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-right: 4px; }
+  .leg-item {
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 600; padding: 3px 9px;
+    border-radius: 4px; border: 1.5px solid; cursor: default;
+  }
+
+  /* ── Filters ── */
+  .filters {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .f-group { display: flex; align-items: center; gap: 7px; }
+  .f-lbl { font-size: 11px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  select {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11px;
+    padding: 5px 22px 5px 8px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: #F7F8FB url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='5'%3E%3Cpath d='M0 0l4.5 5L9 0z' fill='%239A9AB0'/%3E%3C/svg%3E") no-repeat right 7px center;
+    appearance: none;
+    color: var(--text);
+    cursor: pointer;
+    min-width: 150px;
+  }
+
+  /* ── Country tabs ── */
+  .tabs { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 10px; }
+  .tab {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 11px; font-weight: 600;
+    padding: 6px 13px;
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    cursor: pointer;
+    background: var(--surface);
+    color: var(--muted);
+    transition: all 0.12s;
+  }
+  .tab:hover { border-color: #0070F2; color: #0070F2; background: #EAF3FF; }
+  .tab.active { background: #0B3D6B; color: white; border-color: #0B3D6B; }
+
+  /* ── Country note ── */
+  .country-note {
+    background: #EAF3FF;
+    border: 1px solid #90BEF0;
+    border-left: 4px solid #0070F2;
+    border-radius: 0 6px 6px 0;
+    padding: 9px 14px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: #0D3F6B;
+    line-height: 1.6;
+  }
+  .footnote {
+    background: #FFF8EC;
+    border: 1px solid #F5CC78;
+    border-left: 4px solid #C8862A;
+    border-radius: 0 6px 6px 0;
+    padding: 9px 14px;
+    margin-bottom: 10px;
+    font-size: 11px;
+    color: #7A4800;
+    line-height: 1.6;
+  }
+
+  /* ── Table ── */
+  .tbl-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    overflow-x: auto;
+  }
+  table { width: 100%; border-collapse: collapse; min-width: 680px; }
+
+  /* Group header row */
+  .gh th {
+    background: #0B3D6B;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 9px 10px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .gh th:first-child { text-align: left; border-right: 2px solid rgba(255,255,255,0.2); }
+  .gh th:last-child { border-right: none; }
+
+  /* Sub-header row */
+  .sh th {
+    background: #1A4F8A;
+    color: rgba(255,255,255,0.9);
+    font-size: 10px;
+    font-weight: 500;
+    padding: 7px 10px;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.12);
+    border-bottom: 2px solid rgba(255,255,255,0.15);
+    white-space: nowrap;
+  }
+  .sh th:first-child { text-align: left; min-width: 200px; border-right: 2px solid rgba(255,255,255,0.2); }
+  .sh th:last-child { border-right: none; }
+
+  /* Section divider rows */
+  .sec-row td {
+    background: #EEF0F5;
+    font-size: 10px;
+    font-weight: 700;
+    color: #5A5A72;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 6px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Data rows */
+  tbody tr.data-row { border-bottom: 1px solid var(--border); }
+  tbody tr.data-row:last-child { border-bottom: none; }
+  tbody tr.data-row:hover td { background: #FAFBFD; }
+
+  td { padding: 0; vertical-align: top; }
+  td.action-td {
+    padding: 10px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text);
+    min-width: 200px;
+    border-right: 2px solid var(--border);
+    vertical-align: middle;
+    line-height: 1.4;
+    background: #FAFBFD;
+  }
+  td.status-td {
+    padding: 4px 5px;
+    border-right: 1px solid var(--border);
+    min-width: 140px;
+  }
+  td.status-td:last-child { border-right: none; }
+
+  /* The big bold status cell — matches colleague mockup */
+  .cell {
+    border-radius: 5px;
+    border: 1.5px solid;
+    padding: 8px 10px;
+    text-align: center;
+    height: 100%;
+    min-height: 56px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  .cell-status {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+  .cell-note {
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.4;
+    opacity: 0.85;
+  }
+
+  .c-allowed   { background: var(--allowed-bg); border-color: var(--allowed-border); color: var(--allowed-text); }
+  .c-consent   { background: var(--consent-bg); border-color: var(--consent-border); color: var(--consent-text); }
+  .c-not       { background: var(--not-bg);     border-color: var(--not-border);     color: var(--not-text); }
+  .c-cond      { background: var(--cond-bg);    border-color: var(--cond-border);    color: var(--cond-text); }
+  .c-na        { background: var(--na-bg);       border-color: var(--na-border);      color: var(--na-text); }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .footer-note { font-size: 10px; color: var(--muted); line-height: 1.7; max-width: 560px; }
+  .footer-contacts { font-size: 11px; color: var(--muted); text-align: right; line-height: 1.7; }
+  .footer-contacts strong { color: var(--text); }
+
+  .no-results { text-align: center; padding: 32px; color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="page-header">
+  <div>
+    <div class="sap-pill">SCTO Privacy &amp; Compliance CoE</div>
+    <div class="page-title">APAC Country-Specific Data Purchase Guidance</div>
+    <div class="page-sub">Compliance matrix for purchasing B2B customer contact data · For use in email &amp; phone campaigns via Outreach</div>
+  </div>
+  <div class="updated">Updated: Dec 2024</div>
+</div>
+
+<div class="legend">
+  <span class="leg-lbl">Legend</span>
+  <span class="leg-item c-allowed">Allowed</span>
+  <span class="leg-item c-consent">Consent Required</span>
+  <span class="leg-item c-not">Not Allowed</span>
+  <span class="leg-item c-cond">Allowed with Conditions</span>
+  <span class="leg-item c-na">Not Applicable</span>
+</div>
+
+<div class="filters">
+  <div class="f-group">
+    <span class="f-lbl">Channel:</span>
+    <select id="chFilter" onchange="render()">
+      <option value="all">All channels</option>
+      <option value="email">Email only</option>
+      <option value="phone">Phone only</option>
+      <option value="other">Social / Switchboard / Postal</option>
+    </select>
+  </div>
+  <div class="f-group">
+    <span class="f-lbl">Customer type:</span>
+    <select id="cuFilter" onchange="render()">
+      <option value="all">All customer types</option>
+      <option value="existing">Existing customers only</option>
+      <option value="prospect">Prospective customers only</option>
+    </select>
+  </div>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div id="countryNote" class="country-note"></div>
+<div id="footnoteBox" class="footnote" style="display:none"></div>
+
+<div class="tbl-wrap">
+  <table>
+    <thead>
+      <tr class="gh" id="ghRow"></tr>
+      <tr class="sh" id="shRow"></tr>
+    </thead>
+    <tbody id="tbody"></tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <div class="footer-note">
+    &#9432; For questions on extending this use case or adding countries, contact the SCTO P&amp;C CoE Strategic Projects team.<br>
+    This guidance is based on regional/local DPPCs and local legal team input. Always refer to General Operational Requirements for additional rules.
+  </div>
+  <div class="footer-contacts">
+    <strong>Mader, Katharina</strong> &nbsp;|&nbsp; <strong>Iyengar, Asha</strong><br>
+    SCTO P&amp;C CoE Strategic Projects
+  </div>
+</div>
+
+<script>
+// ─── Data — every country, every row, exactly from the Excel ───────────────
+const COUNTRIES = {
+
+"Australia": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table.",
+  footnote: "* RBA: To be able to capture consent, within 30 days after data acquisition, a one-time email / phone campaign asking for consent can be executed based on Expressed / Legitimate Interest. No further emails / phone calls are allowed without consent.",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"consent|One cold email allowed to seek consent",
+      na:"consent|One cold email allowed to seek consent",
+      ep:"consent|One cold email allowed to seek consent",
+      np:"consent|One cold email allowed to seek consent" },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"consent|One cold email allowed to seek consent",
+      na:"consent|One cold email allowed to seek consent",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|",
+      na:"consent|Follow standard practice defined under General Operational Requirements",
+      ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"consent|One cold call allowed to seek consent",
+      na:"consent|One cold call allowed to seek consent",
+      ep:"consent|One cold call allowed to seek consent",
+      np:"consent|One cold call allowed to seek consent" },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"consent|One cold call allowed to seek consent",
+      na:"consent|One cold call allowed to seek consent",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"consent|One cold call allowed to seek consent",
+      na:"consent|One cold call allowed to seek consent",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|",
+      na:"consent|Follow standard practice defined under General Operational Requirements",
+      ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+  ]
+},
+
+"India": {
+  note: "PUBLICLY AVAILABLE email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table.",
+  footnote: "* This guidance applies only to data that has been made publicly available — please check the data vendor adheres to this requirement.\nTelecom Regulations: For making phone calls and sending text messages, SAP needs to register with the telecom service provider and check the DND registry through the telecom service provider.",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"allowed|", np:"allowed|" },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"not|Consent required before purchasing the data. One cold email asking for consent is not allowed.",
+      np:"not|Consent required before purchasing the data. One cold email asking for consent is not allowed." },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|",
+      na:"consent|Follow standard practice defined under General Operational Requirements",
+      ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"consent|As soon as an individual is connected",
+      np:"consent|As soon as an individual is connected" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"allowed|", np:"allowed|" },
+  ]
+},
+
+"Indonesia": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table.",
+  footnote: "",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      na:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      ep:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      np:"not|Consent required before purchasing. Cold email asking for consent is not allowed." },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"not|Consent required before purchasing. Cold email not allowed.",
+      na:"not|Consent required before purchasing. Cold email not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"not|Consent required before purchasing. Cold email not allowed.",
+      na:"not|Consent required before purchasing. Cold email not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|",
+      na:"not|Ensure that the referred person has given consent before accepting or processing the referral.",
+      ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"not|Consent required before purchasing. Cold call not allowed.",
+      na:"not|Consent required before purchasing. Cold call not allowed.",
+      ep:"not|Consent required before purchasing. Cold call not allowed.",
+      np:"not|Consent required before purchasing. Cold call not allowed." },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"not|Consent required before purchasing. Cold call not allowed.",
+      na:"not|Consent required before purchasing. Cold call not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"not|Consent required before purchasing. Cold call not allowed.",
+      na:"not|Consent required before purchasing. Cold call not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|",
+      na:"not|Ensure that the referred person has given consent before accepting or processing the referral.",
+      ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+  ]
+},
+
+"Japan": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table. Note: RBA (Risk Based Approach) is rejected for Japan.",
+  footnote: "",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"consent|One cold email allowed to seek consent",
+      na:"consent|One cold email allowed to seek consent",
+      ep:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      np:"not|Consent required before purchasing. Cold email asking for consent is not allowed." },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|",
+      na:"allowed|Based on Expressed / Legitimate Interest. Follow standard practice defined under General Operational Requirements.",
+      ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+  ]
+},
+
+"New Zealand": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table.",
+  footnote: "",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"consent|One cold email allowed to seek consent",
+      na:"consent|One cold email allowed to seek consent",
+      ep:"consent|One cold email allowed to seek consent",
+      np:"consent|One cold email allowed to seek consent" },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|",
+      na:"allowed|Follow standard practice defined in General Operational Requirements",
+      ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"consent|One cold call allowed to seek consent",
+      na:"consent|One cold call allowed to seek consent",
+      ep:"consent|One cold call allowed to seek consent",
+      np:"consent|One cold call allowed to seek consent" },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+  ]
+},
+
+"Philippines": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table.",
+  footnote: "",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"allowed|Based on Expressed / Legitimate Interest",
+      np:"not|Consent required before purchasing. Cold email asking for consent is not allowed." },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|",
+      na:"allowed|Follow standard practice defined in General Operational Requirements",
+      ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"allowed|Based on Expressed / Legitimate Interest",
+      np:"not|Consent required before purchasing. Cold email asking for consent is not allowed." },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|",
+      na:"allowed|Follow standard practice defined in General Operational Requirements",
+      ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|Based on Expressed / Legitimate Interest",
+      na:"allowed|Based on Expressed / Legitimate Interest",
+      ep:"allowed|Based on Expressed / Legitimate Interest",
+      np:"consent|When the call is routed to an individual" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|",
+      np:"not|Consent required before purchasing. Cold email/call asking for consent is not allowed." },
+  ]
+},
+
+"Singapore": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table.",
+  footnote: "* B2B cold calls to switchboard/business numbers may be carried out without individual consent. If unclear whether a number is personal or business, check the Do Not Call Register (dnc.gov.sg) before calling.\n* Cold emails to business contacts for business purposes are permitted provided they do not constitute unsolicited bulk commercial messages (>100 messages with same subject in 24 hrs, >1,000 in 30 days, or >10,000 in a year). Bulk messages must include an unsubscribe option.",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+  ]
+},
+
+"South Korea": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table. Note: RBA (Risk Based Approach) is rejected for South Korea.",
+  footnote: "",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"consent|One cold email allowed to seek consent",
+      na:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      ep:"consent|One cold email allowed to seek consent",
+      np:"not|Consent required before purchasing. Cold email asking for consent is not allowed." },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"cond|Based on prior business relationship or business card exchange. Consent should be collected.",
+      na:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"cond|Based on prior business relationship or business card exchange. Consent should be collected.",
+      na:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|",
+      na:"consent|Follow standard practice defined under General Operational Requirements",
+      ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"consent|One cold call allowed to seek consent",
+      na:"not|Consent required before purchasing. Cold call asking for consent is not allowed.",
+      ep:"consent|One cold call allowed to seek consent",
+      np:"not|Consent required before purchasing. Cold call asking for consent is not allowed." },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"cond|Based on prior business relationship or business card exchange. Consent should be collected.",
+      na:"not|Consent required before purchasing. Cold call not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"cond|Based on prior business relationship or business card exchange. Consent should be collected.",
+      na:"not|Consent required before purchasing. Cold call not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|",
+      na:"consent|Follow standard practice defined under General Operational Requirements",
+      ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|",
+      na:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      ep:"allowed|",
+      np:"not|Consent required before purchasing. Cold email asking for consent is not allowed." },
+  ]
+},
+
+"Taiwan": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table.",
+  footnote: "* This guidance applies only to data that has been made publicly available — please check the data vendor adheres to this requirement.",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"allowed|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|", na:"allowed|", ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+  ]
+},
+
+"Thailand": {
+  note: "Email and phone contact data may be purchased; however, any usage of purchased data must strictly adhere to the consent requirements and operational guidelines outlined in the table.",
+  footnote: "",
+  rows: [
+    { action:"Email", ch:"email",
+      ec:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      na:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      ep:"not|Consent required before purchasing. Cold email asking for consent is not allowed.",
+      np:"not|Consent required before purchasing. Cold email asking for consent is not allowed." },
+    { action:"Cross-sell by Email", ch:"email",
+      ec:"not|Consent required before purchasing. Cold email not allowed.",
+      na:"not|Consent required before purchasing. Cold email not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Email", ch:"email",
+      ec:"not|Consent required before purchasing. Cold email not allowed.",
+      na:"not|Consent required before purchasing. Cold email not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Email", ch:"email",
+      ec:"na|",
+      na:"not|Ensure that the referred person has given consent before accepting or processing the referral.",
+      ep:"na|", np:"na|" },
+    { action:"Phone Call (to contact's direct number)", ch:"phone",
+      ec:"not|Consent required before purchasing. Cold call not allowed.",
+      na:"not|Consent required before purchasing. Cold call not allowed.",
+      ep:"not|Consent required before purchasing. Cold call not allowed.",
+      np:"not|Consent required before purchasing. Cold call not allowed." },
+    { action:"Cross-sell by Phone", ch:"phone",
+      ec:"not|Consent required before purchasing. Cold call not allowed.",
+      na:"not|Consent required before purchasing. Cold call not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Upsell by Phone", ch:"phone",
+      ec:"not|Consent required before purchasing. Cold call not allowed.",
+      na:"not|Consent required before purchasing. Cold call not allowed.",
+      ep:"na|", np:"na|" },
+    { action:"Referral by Phone", ch:"phone",
+      ec:"na|",
+      na:"not|Ensure that the referred person has given consent before accepting or processing the referral.",
+      ep:"na|", np:"na|" },
+    { action:"Switchboard Call (by role/title only, not by name)", ch:"other",
+      ec:"consent|When the call is routed to an individual",
+      na:"consent|When the call is routed to an individual",
+      ep:"consent|When the call is routed to an individual",
+      np:"consent|When the call is routed to an individual" },
+    { action:"Social (e.g. InMail, within Social Media T&Cs & according to General Operational Requirements)", ch:"other",
+      ec:"allowed|", na:"allowed|", ep:"allowed|", np:"allowed|" },
+    { action:"Postal", ch:"other",
+      ec:"not|Consent required before purchasing. Cold email/call asking for consent is not allowed.",
+      na:"not|Consent required before purchasing. Cold email/call asking for consent is not allowed.",
+      ep:"not|Consent required before purchasing. Cold email/call asking for consent is not allowed.",
+      np:"not|Consent required before purchasing. Cold email/call asking for consent is not allowed." },
+  ]
+}
+
+}; // end COUNTRIES
+
+// ─── Helpers ──────────────────────────────────────────────────────────────
+const STATUS_MAP = {
+  allowed: { cls:"c-allowed", label:"ALLOWED" },
+  consent: { cls:"c-consent", label:"CONSENT REQUIRED" },
+  not:     { cls:"c-not",     label:"NOT ALLOWED" },
+  cond:    { cls:"c-cond",    label:"ALLOWED WITH CONDITIONS" },
+  na:      { cls:"c-na",      label:"not applicable" }
+};
+
+function cellHTML(val) {
+  const [status, note] = val.split("|");
+  const m = STATUS_MAP[status] || STATUS_MAP.na;
+  return `<div class="cell ${m.cls}">
+    <div class="cell-status">${m.label}</div>
+    ${note ? `<div class="cell-note">${note}</div>` : ""}
+  </div>`;
+}
+
+let active = "Australia";
+
+function buildTabs() {
+  document.getElementById("tabs").innerHTML = Object.keys(COUNTRIES).map(c =>
+    `<button class="tab${c===active?" active":""}" onclick="setCountry('${c}')">${c}</button>`
+  ).join("");
+}
+
+function setCountry(c) { active = c; buildTabs(); render(); }
+
+function render() {
+  const ch = document.getElementById("chFilter").value;
+  const cu = document.getElementById("cuFilter").value;
+  const country = COUNTRIES[active];
+
+  // Note & footnote
+  document.getElementById("countryNote").textContent = country.note;
+  const fn = document.getElementById("footnoteBox");
+  if (country.footnote) {
+    fn.style.display = "block";
+    fn.innerHTML = country.footnote.split("\n").map(l => l ? `<div>${l}</div>` : "").join("");
+  } else { fn.style.display = "none"; }
+
+  // Column visibility
+  const showEC = cu === "all" || cu === "existing";
+  const showNA = cu === "all" || cu === "existing";
+  const showEP = cu === "all" || cu === "prospect";
+  const showNP = cu === "all" || cu === "prospect";
+  const exSpan = (showEC?1:0)+(showNA?1:0);
+  const prSpan = (showEP?1:0)+(showNP?1:0);
+
+  // Group header
+  let gh = `<th rowspan="2" style="text-align:left;min-width:200px;border-right:2px solid rgba(255,255,255,0.2)">Action</th>`;
+  if (exSpan > 0) gh += `<th colspan="${exSpan}" style="border-right:${prSpan>0?'2px solid rgba(255,255,255,0.2)':'none'}">Existing Customers</th>`;
+  if (prSpan > 0) gh += `<th colspan="${prSpan}">Prospective Customers</th>`;
+  document.getElementById("ghRow").innerHTML = gh;
+
+  // Sub header
+  let sh = ``;
+  if (showEC) sh += `<th>Existing Contact (Installed Base)</th>`;
+  if (showNA) sh += `<th style="border-right:${prSpan>0?'2px solid rgba(255,255,255,0.2)':'none'}">Newly Acquired Contact</th>`;
+  if (showEP) sh += `<th>Existing Contact (Installed Base)</th>`;
+  if (showNP) sh += `<th>Newly Acquired Contact</th>`;
+  document.getElementById("shRow").innerHTML = sh;
+
+  // Filter rows
+  const rows = country.rows.filter(r => {
+    if (ch === "email" && r.ch !== "email") return false;
+    if (ch === "phone" && r.ch !== "phone") return false;
+    if (ch === "other" && r.ch !== "other") return false;
+    return true;
+  });
+
+  if (!rows.length) {
+    document.getElementById("tbody").innerHTML = `<tr><td colspan="5" class="no-results">No rows match the selected filters.</td></tr>`;
+    return;
+  }
+
+  // Group by channel section
+  const sections = {};
+  const SEC_LABELS = { email:"✉ Email", phone:"☎ Phone", other:"⊕ Social / Switchboard / Postal" };
+  rows.forEach(r => {
+    if (!sections[r.ch]) sections[r.ch] = [];
+    sections[r.ch].push(r);
+  });
+
+  let html = "";
+  const totalCols = 1 + (showEC?1:0) + (showNA?1:0) + (showEP?1:0) + (showNP?1:0);
+  Object.entries(sections).forEach(([sec, srows]) => {
+    if (ch === "all") {
+      html += `<tr class="sec-row"><td colspan="${totalCols}">${SEC_LABELS[sec]||sec}</td></tr>`;
+    }
+    srows.forEach(r => {
+      html += `<tr class="data-row"><td class="action-td">${r.action}</td>`;
+      if (showEC) html += `<td class="status-td">${cellHTML(r.ec)}</td>`;
+      if (showNA) html += `<td class="status-td" style="border-right:${prSpan>0?'2px solid var(--border)':'none'}">${cellHTML(r.na)}</td>`;
+      if (showEP) html += `<td class="status-td">${cellHTML(r.ep)}</td>`;
+      if (showNP) html += `<td class="status-td">${cellHTML(r.np)}</td>`;
+      html += `</tr>`;
+    });
+  });
+
+  document.getElementById("tbody").innerHTML = html;
+}
+
+buildTabs(); render();
+</script>
+</body>
+</html>
