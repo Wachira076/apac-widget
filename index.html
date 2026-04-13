@@ -870,7 +870,25 @@ function render() {
   document.getElementById("tbody").innerHTML = html;
 }
 
+// ── Auto-height: tells the parent SharePoint page how tall this iframe needs to be
+function sendHeight() {
+  var h = document.documentElement.scrollHeight || document.body.scrollHeight;
+  window.parent.postMessage({ type: 'iframeHeight', height: h + 32 }, '*');
+}
+// Send on load, on every render, and on window resize
+window.addEventListener('load', sendHeight);
+window.addEventListener('resize', sendHeight);
+// Patch render to also send height after table updates
+var _origRender = render;
+render = function() { _origRender(); setTimeout(sendHeight, 50); };
 buildTabs(); render();
 </script>
+
+<!-- SharePoint iframe sandbox fix: ensure pointer events work inside SP iframes -->
+<style>
+  html, body { pointer-events: auto !important; }
+  * { -ms-touch-action: auto; touch-action: auto; }
+</style>
+
 </body>
 </html>
